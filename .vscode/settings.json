@@ -1,0 +1,13 @@
+{
+    "python.analysis.languageServerMode": "light",
+    "python.analysis.indexing": false,
+    "python.analysis.diagnosticMode": "openFilesOnly",
+    "python.analysis.autoImportCompletions": false,
+    "python.analysis.exclude": [
+        "**/.venv/**",
+        "**/.venv-1/**",
+        "**/env_recsys_start/**",
+        "**/env_recsys_py311/**",
+        "**/data/**"
+    ]
+}
