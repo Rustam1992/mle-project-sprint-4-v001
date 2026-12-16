@@ -169,3 +169,7 @@ cython_debug/
 env_recsys_start/*.npz
 *.parquet
 .DS_Store
+env_recsys_start/
+catboost_info/
+*.npz
+*.cbm
