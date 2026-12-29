@@ -1,0 +1,27 @@
+Тестирование на реальных parquet-файлах проекта
+
+[1] Новый пользователь: нет персональных рекомендаций и истории
+POST /recommendations user_id=9223372036854775807, k=10: HTTP 200
+{"user_id": 9223372036854775807, "recommendations": [53404, 33311009, 178529, 35505245, 24692821, 795836, 6705392, 32947997, 37384, 45499814], "sources": ["popular", "popular", "popular", "popular", "popular", "popular", "popular", "popular", "popular", "popular"], "recent_history": []}
+PASS: fallback на популярные треки
+
+[2] Известный пользователь: персональные рекомендации, нет истории
+POST /recommendations user_id=97, k=10: HTTP 200
+{"user_id": 97, "recommendations": [31746480, 30049955, 29861354, 23330779, 27206595, 27051026, 17352611, 27254433, 32182642, 26610367], "sources": ["offline", "offline", "offline", "offline", "offline", "offline", "offline", "offline", "offline", "offline"], "recent_history": []}
+PASS: персональный офлайн-список в порядке ранга
+
+[3] Известный пользователь: персональные рекомендации и история
+POST /events track_id=26: HTTP 200 {'status': 'ok'}
+POST /events track_id=38: HTTP 200 {'status': 'ok'}
+POST /events track_id=135: HTTP 200 {'status': 'ok'}
+POST /recommendations user_id=97, k=10: HTTP 200
+{"user_id": 97, "recommendations": [145659, 31746480, 21314725, 30049955, 657652, 29861354, 27047418, 23330779, 240801, 27206595], "sources": ["online", "offline", "online", "offline", "online", "offline", "online", "offline", "online", "offline"], "recent_history": [135, 38, 26]}
+PASS: смешивание источников, история, отсутствие дубликатов
+
+[Дополнительно] Проверка ограничения k
+PASS: некорректный k отклонён с HTTP 422
+POST /recommendations user_id=97, k=1: HTTP 200
+{"user_id": 97, "recommendations": [145659], "sources": ["online"], "recent_history": [135, 38, 26]}
+PASS: k=1 соблюдается
+
+ИТОГ: 3/3 обязательных сценариев и 2 дополнительные проверки пройдены.
